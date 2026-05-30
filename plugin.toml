@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-bls-series-observations"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "BLS time-series observation subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-bls-series-observations"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "bls.series_observation/list",
+  "bls.series_observation/get",
+  "bls.series_observation/schema",
+  "health/check",
+]
+subject_kinds = ["bls.series_observation"]
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_API_URL"
+description = "Optional BLS Public Data API base URL. Defaults to https://api.bls.gov/publicAPI/v2."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_SERIES_ID"
+description = "Optional BLS series ID. Defaults to LNS14000000."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_SERIES_NAME"
+description = "Optional display name for the configured BLS series."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_START_YEAR"
+description = "Optional inclusive start year. Defaults to previous calendar year."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_END_YEAR"
+description = "Optional inclusive end year. Defaults to current calendar year."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_MIN_VALUE"
+description = "Optional local minimum numeric observation value filter."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_MAX_VALUE"
+description = "Optional local maximum numeric observation value filter."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_LOCAL_QUERY"
+description = "Optional local text query applied to observations after fetch."
+required = false
+
+[[env]]
+key = "BLS_SERIES_OBSERVATIONS_LIMIT"
+description = "Optional maximum observation count from 1 to 100. Defaults to 24."
+required = false
